@@ -4,6 +4,7 @@ using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameMode : MonoBehaviour
@@ -17,13 +18,13 @@ public class GameMode : MonoBehaviour
 
 
 
-    public float ElectronicBoardSizeZ;
-    public float ElectronicBoardSizeX;
-    public GameObject Onde;
-    public Renderer OndeRenderer;
+    private float ElectronicBoardSizeZ;
+    private float ElectronicBoardSizeX;
+    private GameObject Onde;
+    private Renderer OndeRenderer;
 
-    public GameObject[] Lines;
-    public bool[] LineIsActive;
+    private GameObject[] Lines;
+    private bool[] LineIsActive;
 
     public static GameMode Instance;
 
@@ -35,7 +36,6 @@ public class GameMode : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else 
         {
@@ -96,7 +96,7 @@ public class GameMode : MonoBehaviour
     }
 
 
-    public void RecycleEBoards()
+    void RecycleEBoards()
     {
         //Recycle Electronic Boards
         for (int line = 0; line < Lines.Length; line++)
@@ -136,7 +136,7 @@ public class GameMode : MonoBehaviour
         }
     }
 
-    public void InitializeEBoard() 
+    void InitializeEBoard() 
     {
         //Randomly select and instantiate electronic boards
         for (int i = 0; i < ElectronicBoardPrefab.Length; i++)
@@ -179,7 +179,7 @@ public class GameMode : MonoBehaviour
 
 
     // Activate a new line in the game
-    public void ActiveNewLine()
+   void ActiveNewLine()
     {
 
         for (int line = 0; line < MaxLine; line++)
@@ -207,7 +207,7 @@ public class GameMode : MonoBehaviour
         }
     }
 
-    public void CheckColorColision(Renderer RPatoun)
+    void CheckColorColision(Renderer RPatoun)
     {
         if (OndeRenderer.material.color != RPatoun.material.color)
         {
@@ -217,8 +217,8 @@ public class GameMode : MonoBehaviour
 
     }
 
-    public void StopGame()
+    void StopGame()
     {
-
+        SceneManager.LoadScene("GameOver");
     }
 }

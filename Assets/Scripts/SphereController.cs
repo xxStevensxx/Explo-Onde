@@ -13,7 +13,7 @@ public class SphereController : MonoBehaviour
     [SerializeField]private float MaxWidth;
     [SerializeField]private float MinWidth;
 
-    public float CurrentSpeed;
+    private float CurrentSpeed;
 
     //Color change variables
     private Renderer sphereRenderer;

@@ -21,12 +21,19 @@ public class PatounSpawner : MonoBehaviour
     }
 
 
-    public void SpawnPatoun()
+    void SpawnPatoun()
     {
+
+        if (Target == null) {
+
+            Target = GameObject.FindWithTag("Onde").transform;
+        }
         if (Target != null)
         {
+
             Vector3 spawnPosition = Target.position;
-            spawnPosition.z += 30f;
+            spawnPosition.z += 150f;
+            spawnPosition.y = 1.3f;
 
             int rnd = UnityEngine.Random.Range(0, PatounPrefab.Length);
             Instantiate(PatounPrefab[rnd], spawnPosition, Quaternion.identity);

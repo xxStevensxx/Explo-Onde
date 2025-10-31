@@ -4,8 +4,8 @@ using UnityEngine.Audio;
 
 public class BeatsSpawner : MonoBehaviour
 {
-    [SerializeField]public AudioSource musicSource;
-    [SerializeField]private float BPM = 42.80f;
+    [SerializeField]private AudioSource musicSource;
+    [SerializeField]private float BPM = 90.80f;
 
     public static event Action OnBeats;
 
@@ -15,15 +15,16 @@ public class BeatsSpawner : MonoBehaviour
     void Start()
     {
         beatInterval = 60f / BPM;
-        nextBeatTime = Time.time + beatInterval;
+        nextBeatTime = musicSource.time + beatInterval;
         musicSource.Play();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (musicSource.isPlaying && Time.time > nextBeatTime)
+        if (musicSource.isPlaying && musicSource.time > nextBeatTime)
         {
+            Debug.Log("Beat Triggered at time: " + musicSource.time);
             OnBeats?.Invoke();
             nextBeatTime += beatInterval;
         }  
